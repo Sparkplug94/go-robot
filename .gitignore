@@ -1,0 +1,38 @@
+# Python virtual environments
+.venv/
+
+# Machine/IDE specific files
+.vscode/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+
+# Python tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Agent skills
+skills/
+AGENTS.md
+CLAUDE.md
+
+# Personal notes
+docs/arduinoCheatsheet.md
+docs/ghCLICheatsheet.md
+docs/tutorials/
