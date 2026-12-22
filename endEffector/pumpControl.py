@@ -6,22 +6,49 @@ from serial.tools import list_ports
 # ARDUINO = '/dev/cu.usbmodem1101' #arduino address 
 
 # commands are 'g': 'grip', 'r': 'release', 'i': 'identify
-KEYS = {"g": "grip", "r": "release", "i": "identify"}
+VALID_COMMANDS = {"g": "grip", "r": "release", "i": "identify"}
 
-def detectArduino(device = 'Arduino Nano Every'):
+def detectArduino(deviceName : str = 'Arduino Nano Every') -> str:
+    """
+    Detect whether an arduino is connected and return its port, raise exception if not found. 
+    
+    Args:
+        deviceName: the name to be matched, in the case of this project, Arduino Nano Every
+
+    Returns:
+        The port that matches the device string
+
+    """
     for port in list_ports.comports():
         print(f'{port.device} : {type(port.device)}, {port.description} : {type(port.description)}')
-        if port.description == device:
-            print(f'discovered {device}')
+        if port.description == deviceName:
+            print(f'discovered {deviceName}')
             return port.device
-    raise Exception(f'No {device} found')
+    raise Exception(f'No {deviceName} found')
 
-def sendCommand(device, command):
-    print(f'Command: {command} -> {command.encode()}')
-    device.write(command.encode()) # encodes command as UTF-8 bytes
-    msg = device.readline().decode().strip()
-    print(f'Reply: {msg}')
-    return msg
+
+def sendCommand(device : serial.Serial, command : str, verbose : bool = False) -> str:
+    """
+    Send a one-letter ASCII encoded command to the arduino over a serial link, reads the return line. valid commands defined in VALID_COMMANDS dict
+
+    Args:
+        device: PySerial device
+        command: one character string to be sent, must match the arduino sketch definitions
+
+    Returns:
+        the returned message from the PySerial device
+
+    """
+    payload = command.encode()
+    if verbose: print(f'Command: {command} -> {payload}')
+    device.write(payload) # encodes command as UTF-8 bytes
+    reply = device.readline() # reads return line
+    if not reply:
+        raise TimeoutError("No Response to Command.")
+    else:
+        replyString = reply.decode().strip()
+        if verbose: print(f'Reply: {reply} -> {replyString}')
+        return replyString
 
 if __name__ == "__main__":
 
@@ -49,7 +76,7 @@ if __name__ == "__main__":
                     key = sys.stdin.read(1)
                     if key == "q":
                         break
-                    if key in KEYS:
+                    if key in VALID_COMMANDS:
                         msg = sendCommand(nano, key)
         finally:
             termios.tcsetattr(sys.stdin, termios.TCSADRAIN, old)   # always restore the terminal
