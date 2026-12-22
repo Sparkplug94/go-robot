@@ -1,0 +1,2 @@
+# End Effector Info
+I've made a suction cup end effector here, collected the datasheets, etc. The arduinoSketches folder contains the .ino for my Arduino Nano Every, which currently simply receives single character commands and turns on and off a pump. The associated pumpControl.py should be run on the host computer, and sends the commands. 
