@@ -13,3 +13,13 @@ def test_gripCommand():
 
     assert nano.method_calls == [call.write(b'g'), call.readline()] # assert that exactly these two methods of nano were called in this order
     assert msg == 'OK GRIP'
+
+def test_noReply():
+    """
+    Test timeout error in sendCommand
+    """
+    nano = Mock()
+    nano.readline.return_value = b"" # when pyserial times out, the serial object returns b""
+
+    with pytest.raises(TimeoutError):
+        pump.sendCommand(nano, 'g')
