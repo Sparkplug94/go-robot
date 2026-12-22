@@ -69,7 +69,7 @@ if __name__ == "__main__":
         old = termios.tcgetattr(sys.stdin)                         # save original terminal settings
         try:
             tty.setcbreak(sys.stdin)                               # set terminal into specific mode where keys arrive instantly, no Enter
-            print("g = grip, r = release, s = status, q = quit")
+            print("g = grip, r = release, i = identify, q = quit")
             while True:
                 # 1. key pressed? (wait at most 50 ms, then carry on)
                 if select.select([sys.stdin], [], [], 0.05)[0]:
