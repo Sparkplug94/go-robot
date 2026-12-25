@@ -6,6 +6,7 @@ from isaaclab.utils.assets import retrieve_file_path
 
 
 def at(x, y, z):
+    """Return a transform at the given coordinates in metres with no rotation."""
     return wp.transform(wp.vec3(x, y, z), wp.quat_identity())
 
 
