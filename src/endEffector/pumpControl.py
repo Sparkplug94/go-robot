@@ -3,42 +3,24 @@ import sys, select, termios, tty, time
 import serial
 from serial.tools import list_ports
 
-# ARDUINO = '/dev/ttyACM0' #arduino address 
 
 # commands are 'g': 'grip', 'r': 'release', 'i': 'identify
 VALID_COMMANDS = {"g": "grip", "r": "release", "i": "identify"}
 
 def detectArduino(deviceName : str = 'Arduino Nano Every') -> str:
-    """
-    Detect whether an arduino is connected and return its port, raise exception if not found. 
-    
-    Args:
-        deviceName: the name to be matched, in the case of this project, Arduino Nano Every
-
-    Returns:
-        The port that matches the device string
-
-    """
-    for port in list_ports.comports():
-        print(f'{port.device} : {type(port.device)}, {port.description} : {type(port.description)}')
-        if port.description == deviceName:
-            print(f'discovered {deviceName}')
-            return port.device
-    raise Exception(f'No {deviceName} found')
+    """Return the serial port of the only device matching the requested description."""
+    matches = [port.device for port in list_ports.comports() if port.description == deviceName]
+    if not matches:
+        raise FileNotFoundError(f"No {deviceName} found")
+    if len(matches) > 1:
+        raise RuntimeError(f"Multiple {deviceName} devices found: {matches}")
+    return matches[0]
 
 
 def sendCommand(device : serial.Serial, command : str, verbose : bool = False) -> str:
-    """
-    Send a one-letter ASCII encoded command to the arduino over a serial link, reads the return line. valid commands defined in VALID_COMMANDS dict
-
-    Args:
-        device: PySerial device
-        command: one character string to be sent, must match the arduino sketch definitions
-
-    Returns:
-        the returned message from the PySerial device
-
-    """
+    """Send g, r or i and return the stripped reply, raising TimeoutError on silence."""
+    if command not in VALID_COMMANDS:
+        raise ValueError(f"Invalid pump command: {command!r}")
     payload = command.encode()
     if verbose: print(f'Command: {command} -> {payload}')
     device.write(payload) # encodes command as UTF-8 bytes

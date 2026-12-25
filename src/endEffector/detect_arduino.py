@@ -1,5 +1,8 @@
-from pumpControl import detectArduino, sendCommand
-import serial
-import time
+if __package__:
+    from .pumpControl import detectArduino
+else:
+    from pumpControl import detectArduino
 
-ARDUINO = detectArduino()
+
+if __name__ == "__main__":
+    print(detectArduino())
