@@ -16,10 +16,13 @@ When asked to process the scratchpad or when wrapping up an experiment:
    Group related work into one experiment. Skip routine refactors and uneventful reruns.
 2. Append to [EXPERIMENTAL-LOG.md](EXPERIMENTAL-LOG.md) in chronological order.
    Use the next stable three-digit ID, experiment date and a descriptive heading.
-   Aim for 100–150 words or fewer, excluding commands. Give the question, changed
-   conditions, exact commands, result and consequential failures. Link evidence
-   and earlier entries for unchanged setup. Label hypotheses and retrospective
-   accounts. Never infer a physical outcome from a commit or invent missing flags.
+   Write short, freeform notes in the operator's voice. Lead with what happened
+   and what we did next. Skip template headings and forced questions. A few lines
+   are often enough. Aim for at most 150 words, excluding commands and paths.
+   Preserve exact commands, useful file paths and failures that changed the approach.
+   Link the relevant manual section or earlier entry inline. Mark guesses and
+   retrospective accounts clearly. Never infer a physical outcome from a commit
+   or invent missing flags.
 3. Check each result and command against the available evidence. Preserve corrections
    as dated follow-ups. Re-read the scratchpad before editing and remove only notes
    accounted for in the verified log. Leave ambiguous or newly added notes intact.

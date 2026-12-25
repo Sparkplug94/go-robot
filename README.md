@@ -31,6 +31,7 @@ blocking the build or editing the log.
 
 ### Bench shortcuts
 
+- [Run the suction cup controller](EXPERIMENTAL-LOG.md#log-000)
 - [Calibrate and teleoperate the SO-101 arms](EXPERIMENTAL-LOG.md#log-001)
 - [Capture a webcam image](EXPERIMENTAL-LOG.md#log-002)
 - Run `uv run pytest -m hardware` with the bench connected to check the Arduino,

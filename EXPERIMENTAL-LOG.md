@@ -1,20 +1,34 @@
-# Experimental log
+# Experimental log, Go-Playing Robot. Gobot?
 
-Append new experiments at the bottom. Entries 001–002 reconstruct the first bench
-session from the [original setup notes](src/so101arm/SETUP_NOTES.md) and device
-checks. Ports reflect that session.
+<a id="log-000"></a>
+## 000 — Around 2026-12-17 — Suction cup end effector
+
+I built a suction cup end effector and collected the [component datasheets](src/endEffector/datasheets/).
+The [Python controller](src/endEffector/pumpControl.py) sends single characters
+to the [Arduino Nano Every sketch](src/endEffector/arduinoSketches/gripAndRelease.ino)
+at 115200 baud. `g` turns on the pump to grip, `r` stops the pump and opens the
+valve to release, and `i` asks the Arduino to identify itself.
+
+Current command from the repo root
+
+```bash
+uv run python src/endEffector/pumpControl.py
+```
+
+As of December 24, we were still waiting for the clamp to test pickup with the arm.
 
 <a id="log-001"></a>
 ## 001 — 2026-12-24 — SO-101 calibration and first teleoperation
 
-**Question** — Did the assembled WowRobo arms need individual motor setup?
+The SO-101 arms we bought from WowRobo already had motor IDs assigned.
+On each arm, all six servos responded at IDs 1–6 at 1 Mbps, so we skipped
+[motor setup](https://huggingface.co/docs/lerobot/main/en/assemble_so101#configure-motors)
+and went straight to [calibration](https://huggingface.co/docs/lerobot/main/en/assemble_so101#calibrate).
+If the motors had all shared ID 1 (as they do from the factory), we'd have had to connect them one at a time to the motor control board
+to assign unique IDs before daisy-chaining them.
 
-**Method** — Identified the controllers by disconnecting one USB cable at a time.
-Both arms returned six STS3215 servos at IDs 1–6 and 1 Mbps. All limits read
-0–4095 despite nonzero offsets. We skipped motor ID setup and calibrated both arms.
-
-Confirm the [ports and IDs](src/so101arm/constants.py) before replaying these commands.
-Calibration writes servo settings. Teleoperation moves the follower.
+We unplugged one controller at a time to identify the [ports](src/so101arm/constants.py).
+The follower was `/dev/ttyACM1` and the leader was `/dev/ttyACM2`.
 
 ```bash
 uv run lerobot-calibrate \
@@ -28,11 +42,14 @@ uv run lerobot-calibrate \
     --teleop.id=go-teacher
 ```
 
-VS Code Flatpak saved the files under
-`~/.var/app/com.visualstudio.code/cache/huggingface/lerobot/calibration/`.
+**Files saved at:**
 
-- `robots/so101_follower/go-master.json`
-- `teleoperators/so101_leader/go-teacher.json`
+```text
+~/.var/app/com.visualstudio.code/cache/huggingface/lerobot/calibration/robots/so101_follower/go-master.json
+~/.var/app/com.visualstudio.code/cache/huggingface/lerobot/calibration/teleoperators/so101_leader/go-teacher.json
+```
+
+Teleoperation worked with the same arm IDs we used for calibration.
 
 ```bash
 uv run lerobot-teleoperate \
@@ -44,26 +61,22 @@ uv run lerobot-teleoperate \
     --teleop.id=go-teacher
 ```
 
-**Result** — Teleoperation worked. The [bench checks](tests/test_hardware.py)
-confirmed that all 12 motors matched the saved offsets and limits. After reconnecting
-the hub, temporary serial permissions disappeared. The checks used the host's
-`dialout` group and the Flatpak calibration directory.
+Each servo stores its own homing offset and position limits. The
+[bench checks](tests/test_hardware.py) confirmed that all 12 matched the saved
+files. Reconnecting the hub cleared our temporary serial
+permissions, so we ran the checks with the `dialout` group.
 
 <a id="log-002"></a>
-## 002 — 2026-12-24 — Logitech C920 through the USB hub
+## 002 — 2026-12-24 — Logitech C920 Webcam through the USB-C hub
 
-**Question** — Can the webcam share the hub with both arms and the Arduino?
+Neither the C920 nor the robot worked on the hub’s lightning-marked port.
+It might be power-only. The webcam worked on port 3 with both arms and the
+Arduino plugged in.
 
-**Method** — The camera and robot each failed on the lightning-marked port
-according to the setup notes. We tested the camera directly and then on
-hub port 3 with the three serial devices connected.
-
-**Result** — Both paths delivered 45 frames at 1280 × 720 and about 23.3 FPS.
-The [snapshot script](src/camera/capture_image.py) also displayed a 1920 × 1080
-image from `/dev/video0` through the hub.
+We got about 23.3 FPS at 1280 × 720 over 45 frames both directly and through
+the hub. The [snapshot script](src/camera/capture_image.py) displayed a
+1920 × 1080 image from `/dev/video0` through the hub.
 
 ```bash
 uv run python src/camera/capture_image.py
 ```
-
-**Open question** — Is the lightning-marked port power-only?
