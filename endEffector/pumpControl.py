@@ -3,7 +3,7 @@ import sys, select, termios, tty, time
 import serial
 from serial.tools import list_ports
 
-# ARDUINO = '/dev/cu.usbmodem1101' #arduino address 
+# ARDUINO = '/dev/ttyACM0' #arduino address 
 
 # commands are 'g': 'grip', 'r': 'release', 'i': 'identify
 VALID_COMMANDS = {"g": "grip", "r": "release", "i": "identify"}
