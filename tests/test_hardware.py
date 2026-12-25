@@ -35,7 +35,7 @@ def test_arm_motors_and_calibration(port, directory, arm_id):
 
 
 def test_camera_frame():
-    """Verify that the connected webcam delivers a 1080p RGB image."""
+    """Verify that the connected webcam delivers a 1080p three-channel frame."""
     image = capture_image()
-    assert image.mode == "RGB"
-    assert image.size == (1920, 1080)
+    assert image.dtype == "uint8"
+    assert image.shape == (1080, 1920, 3)

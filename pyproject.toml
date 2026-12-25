@@ -5,9 +5,14 @@ requires-python = ">=3.12"
 dependencies = [
     "lerobot[feetech]>=0.3.2",
     "numpy>=2.5.5",
+    "opencv-python>=4.9.0",
     "pyserial>=3.5",
     "torch>=2.16.0",
 ]
+
+[tool.uv]
+# LeRobot requests headless OpenCV. Both distributions install cv2.
+exclude-dependencies = ["opencv-python-headless"]
 
 [dependency-groups]
 dev = [
