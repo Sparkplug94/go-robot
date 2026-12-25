@@ -1,0 +1,25 @@
+[project]
+name = "go-robot-isaaclab"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+    "isaaclab==3.0.0",
+    "newton==1.6.1",
+    "numpy",
+    "warp-lang==1.17.0",
+    "torch",
+    "torchvision",
+]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+
+[tool.uv.sources]
+isaaclab = { git = "https://github.com/isaac-sim/IsaacLab.git", rev = "d061bf35a58273ef0cc8aceae76392166f9b7d15", subdirectory = "tools/wheel_builder" }
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
