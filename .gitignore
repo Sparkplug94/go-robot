@@ -46,3 +46,6 @@ docs/future-work.md
 !/skills/diataxis/
 /skills/diataxis/*
 !/skills/diataxis/SKILL.md
+
+# Local KataGo engine, models and logs
+/.katago/

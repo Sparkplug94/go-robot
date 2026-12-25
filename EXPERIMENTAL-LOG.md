@@ -80,3 +80,55 @@ the hub. The [snapshot script](src/camera/capture_image.py) displayed a
 ```bash
 uv run python src/camera/capture_image.py
 ```
+
+<a id="log-003"></a>
+## 003 — 2026-12-24 — Picking up a Go stone with the gripper
+
+During [teleoperation](#log-001), the bare gripper was too slippery to pick up
+a Go stone. I cut the fingers off a nitrile glove and slipped them over the
+gripper fingers. That gave me enough traction to pick up the stone and move it,
+though it was still tricky.
+
+I’d still prefer the [suction cup](#log-000), but sticky silicone pads might
+be worth trying on the gripper.
+
+<a id="log-004"></a>
+## 004 — 2026-12-24 — First 9×9 move from KataGo
+
+KataGo 1.19.0 returned `E5` for Black on an empty board with `rank_10k` on
+an RTX 4070 Ti SUPER. We ran `make setup` in a temporary project copy and used
+the [9×9 commands](README.md#katago) with both [pinned models](pyproject.toml).
+
+The model host returned HTTP 403 for Python’s default user agent. Identifying
+the [installer](scripts/install_katago.py) as go-robot fixed the download.
+
+<a id="log-005"></a>
+## 005 — 2026-12-24 — Playing White against E5 in interactive KataGo
+
+We repeated [the 9×9 test](#log-004) with Black fixed at E5. White played
+D5 in one session and C5 in another with the same 10 kyu profile.
+`showboard` showed both stones and Black to play in each case.
+
+I mistook Bash’s `>` for a KataGo prompt. The `<<'GTP'` block buffered
+everything until `GTP`, and `cd .katago` failed from inside that directory.
+This got us interactive replies from either location.
+
+```bash
+cd ~/go-robot/.katago && ./katago gtp -config gtp_human5k_example.cfg -model model.bin.gz -human-model b18c384nbt-humanv0.bin.gz
+```
+
+After `GTP ready`, `name` returned `= KataGo`. I got `? unknown command`
+for `clear board` and switched to `clear_board`.
+
+```text
+boardsize 9
+clear_board
+kata-set-param humanSLProfile rank_10k
+play B E5
+genmove W
+showboard
+quit
+```
+
+The four bare `=` replies in `.katago/gtp_logs/` confirmed success through
+`play B E5`. White’s coordinate came a few seconds after `genmove W`.

@@ -37,10 +37,7 @@ The cycle now takes 16 seconds. The arm still visits exactly the same places
 because the `poses` list specifies joint angles and the loop controls timing.
 Restore `2.0` when you're done.
 
-## A path to a digital twin
-
-The following milestones are proposals. The first useful result is a recording
-of one real reach that you can replay in the viewer with the arm unplugged.
+## Future Plans: Digital Twin?
 
 ### 1. Mirror the real arm
 

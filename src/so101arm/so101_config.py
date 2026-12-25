@@ -1,3 +1,5 @@
+# copy-pasted directly from lerobot instructions, needs to be modified!!!
+
 @RobotConfig.register_subclass("so101")
 @dataclass
 class So101RobotConfig(ManipulatorRobotConfig):

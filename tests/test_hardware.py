@@ -9,8 +9,7 @@ from endEffector.pumpControl import detectArduino, sendCommand
 from so101arm.constants import FOLLOWER_ARM_ID, FOLLOWER_ARM_PORT, LEADER_ARM_ID, LEADER_ARM_PORT
 from so101arm.query_arm_motors import load_calibration, query_arm
 
-pytestmark = pytest.mark.hardware
-
+pytestmark = pytest.mark.hardware # special module level mark that makes all of these tests mark.hardware
 
 def test_arduino_identity():
     """Identify the connected Nano without sending grip or release commands."""

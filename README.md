@@ -2,19 +2,32 @@
 
 ## Installation
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then clone the repository and install the locked dependencies with Python 3.12.
+On Linux x86-64, install [uv](https://docs.astral.sh/uv/getting-started/installation/)
+and GNU Make. Running KataGo also requires an OpenCL driver for your GPU.
 
 ```bash
 git clone https://github.com/Sparkplug94/go-robot.git
 cd go-robot
-uv sync --locked --python 3.12
+make setup
 ```
 
-Verify the installation without connecting hardware.
+`make setup` installs the locked Python 3.12 environment and downloads about
+230 MiB for KataGo into `.katago/`. Rerun it to replace missing or modified
+files. The [installer](scripts/install_katago.py) checks SHA-256 digests against
+the [pins in pyproject.toml](pyproject.toml) and skips verified files.
+Keep custom configurations under a different filename.
+
+For Python alone, run `uv sync --locked --python 3.12`. To add KataGo later,
+run `uv run scripts/install_katago.py`.
+
+Run the software tests without connecting the robot.
 
 ```bash
 uv run python -m pytest -m "not hardware"
 ```
+
+To check KataGo alone, run `uv run pytest -m katago`. The test asks the engine
+to reply to Black at E5 on a 9×9 board. It skips when `.katago/` is absent.
 
 ## Recording experiments
 
@@ -43,5 +56,28 @@ The robot arm is the SO-101 arm, github repo at this link: [SO-101](https://gith
 ## Robot ML Model
 We will use the HuggingFace LeRobot model for demonstration learning: [LeRobot on HuggingFace](https://huggingface.co/lerobot), [LeRobot Github](https://github.com/huggingface/lerobot)
 
-## Go Model
-We will use KataGo for the Go model: [KataGo](https://github.com/lightvector/KataGo)
+<a id="katago"></a>
+## Try a 9×9 move
+
+Start [KataGo](https://github.com/lightvector/KataGo) from the repository root.
+The first launch can take several minutes while the engine tunes OpenCL.
+
+```bash
+(
+  cd .katago &&
+  ./katago gtp -config gtp_human5k_example.cfg \
+    -model model.bin.gz -human-model b18c384nbt-humanv0.bin.gz
+)
+```
+
+Enter these [GTP commands](https://github.com/lightvector/KataGo/blob/master/docs/GTP_Extensions.md)
+to request Black's first move with the 10 kyu profile. Look for a reply like
+`= E5`. The coordinate can vary.
+
+```text
+boardsize 9
+clear_board
+kata-set-param humanSLProfile rank_10k
+genmove B
+quit
+```
