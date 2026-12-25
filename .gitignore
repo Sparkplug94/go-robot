@@ -38,3 +38,11 @@ docs/ghCLICheatsheet.md
 docs/tutorials/
 robotics-short-course/
 docs/future-work.md
+
+# Share the repository instructions and their documentation skill.
+!/AGENTS.md
+!/skills/
+/skills/*
+!/skills/diataxis/
+/skills/diataxis/*
+!/skills/diataxis/SKILL.md

@@ -1,0 +1,20 @@
+name: Experimental log reminder
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check for pending bench notes
+        run: |
+          if grep -q '[^[:space:]]' SCRATCHPAD.md; then
+            echo '::warning file=SCRATCHPAD.md::Pending bench notes. Ask the repo agent to process the scratchpad.'
+          fi
